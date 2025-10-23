@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.glshaderlab.adapters.SampleAdapter;
 import com.example.glshaderlab.models.SampleItem;
+import com.example.glshaderlab.samples.computeshader.ComputeShaderActivity;
 import com.example.glshaderlab.samples.triangle.TriangleActivity;
 
 import java.util.ArrayList;
@@ -56,6 +57,13 @@ public class MainActivity extends AppCompatActivity {
                 "彩色三角形",
                 "学习 OpenGL ES 的基础：绘制一个带有渐变色的三角形",
                 TriangleActivity.class
+        ));
+
+        // 添加 Compute Shader 示例
+        samples.add(new SampleItem(
+                "Compute Shader 动画",
+                "使用 Compute Shader 生成动态渐变图案（需要 OpenGL ES 3.1+）",
+                ComputeShaderActivity.class
         ));
 
         // 后续可以在这里添加更多示例

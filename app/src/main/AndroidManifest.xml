@@ -29,6 +29,13 @@
             android:exported="false"
             android:label="彩色三角形"
             android:screenOrientation="landscape" />
+
+        <!-- Compute Shader 示例活动 -->
+        <activity
+            android:name=".samples.computeshader.ComputeShaderActivity"
+            android:exported="false"
+            android:label="Compute Shader 动画"
+            android:screenOrientation="landscape" />
     </application>
 
 </manifest>
