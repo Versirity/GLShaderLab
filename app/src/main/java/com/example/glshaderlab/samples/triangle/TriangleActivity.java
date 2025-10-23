@@ -25,9 +25,9 @@ public class TriangleActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. 检查设备是否支持 OpenGL ES 2.0
-        if (!supportsOpenGLES20()) {
-            Toast.makeText(this, "此设备不支持 OpenGL ES 2.0", Toast.LENGTH_LONG).show();
+        // 1. 检查设备是否支持 OpenGL ES 3.2
+        if (!supportsOpenGLES32()) {
+            Toast.makeText(this, "此设备不支持 OpenGL ES 3.2", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -35,8 +35,10 @@ public class TriangleActivity extends AppCompatActivity {
         // 2. 创建 GLSurfaceView
         glSurfaceView = new GLSurfaceView(this);
 
-        // 3. 设置 OpenGL ES 版本为 2.0
-        glSurfaceView.setEGLContextClientVersion(2);
+        // 3. 设置 OpenGL ES 版本为 3.2
+        // 注意：即使要求 3.2，也只需设置主版本号为 3
+        // OpenGL ES 3.x 都向后兼容 3.0
+        glSurfaceView.setEGLContextClientVersion(3);
 
         // 4. 设置渲染器
         // TriangleRenderer 负责实际的绘制工作
@@ -55,11 +57,11 @@ public class TriangleActivity extends AppCompatActivity {
     }
 
     /**
-     * 检查设备是否支持 OpenGL ES 2.0
+     * 检查设备是否支持 OpenGL ES 3.2
      *
      * @return 如果支持返回 true，否则返回 false
      */
-    private boolean supportsOpenGLES20() {
+    private boolean supportsOpenGLES32() {
         // 获取 ActivityManager 来查询系统信息
         ActivityManager activityManager =
                 (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
@@ -69,8 +71,19 @@ public class TriangleActivity extends AppCompatActivity {
 
         // 检查 OpenGL ES 版本
         // reqGlEsVersion 的高 16 位是主版本号，低 16 位是次版本号
-        // 0x00020000 表示 OpenGL ES 2.0
-        return configurationInfo.reqGlEsVersion >= 0x00020000;
+        // 0x00030002 表示 OpenGL ES 3.2 (3 << 16 | 2)
+        //
+        // 版本对照：
+        // 0x00020000 = OpenGL ES 2.0
+        // 0x00030000 = OpenGL ES 3.0
+        // 0x00030001 = OpenGL ES 3.1
+        // 0x00030002 = OpenGL ES 3.2
+        //
+        // Android 支持情况：
+        // - Android 4.3+ (API 18+): OpenGL ES 3.0
+        // - Android 5.0+ (API 21+): OpenGL ES 3.1
+        // - Android 7.0+ (API 24+): OpenGL ES 3.2
+        return configurationInfo.reqGlEsVersion >= 0x00030002;
     }
 
     /**
