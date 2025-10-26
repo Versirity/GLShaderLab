@@ -1,7 +1,7 @@
 package com.example.glshaderlab.samples.computeshader;
 
 import android.content.Context;
-import android.opengl.GLES31;
+import android.opengl.GLES32;
 import android.opengl.GLSurfaceView;
 import android.util.Log;
 
@@ -74,7 +74,7 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
     @Override
     public void onSurfaceCreated(GL10 gl, EGLConfig config) {
         // 设置清屏颜色
-        GLES31.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        GLES32.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 
         // 1. 编译 Compute Shader
         computeProgram = compileComputeShader();
@@ -98,15 +98,15 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         textureId = createTexture(TEXTURE_WIDTH, TEXTURE_HEIGHT);
 
         // 4. 获取 uniform 位置
-        uTimeLocation = GLES31.glGetUniformLocation(computeProgram, "u_Time");
-        uTextureLocation = GLES31.glGetUniformLocation(renderProgram, "u_Texture");
+        uTimeLocation = GLES32.glGetUniformLocation(computeProgram, "u_Time");
+        uTextureLocation = GLES32.glGetUniformLocation(renderProgram, "u_Texture");
 
         Log.d(TAG, "初始化完成 - computeProgram: " + computeProgram + ", renderProgram: " + renderProgram);
     }
 
     @Override
     public void onSurfaceChanged(GL10 gl, int width, int height) {
-        GLES31.glViewport(0, 0, width, height);
+        GLES32.glViewport(0, 0, width, height);
     }
 
     @Override
@@ -138,35 +138,35 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         }
 
         // 编译 compute shader
-        int computeShader = GLES31.glCreateShader(GLES31.GL_COMPUTE_SHADER);
-        GLES31.glShaderSource(computeShader, computeShaderCode);
-        GLES31.glCompileShader(computeShader);
+        int computeShader = GLES32.glCreateShader(GLES32.GL_COMPUTE_SHADER);
+        GLES32.glShaderSource(computeShader, computeShaderCode);
+        GLES32.glCompileShader(computeShader);
 
         // 检查编译状态
         int[] compileStatus = new int[1];
-        GLES31.glGetShaderiv(computeShader, GLES31.GL_COMPILE_STATUS, compileStatus, 0);
+        GLES32.glGetShaderiv(computeShader, GLES32.GL_COMPILE_STATUS, compileStatus, 0);
         if (compileStatus[0] == 0) {
-            Log.e(TAG, "Compute shader 编译失败: " + GLES31.glGetShaderInfoLog(computeShader));
-            GLES31.glDeleteShader(computeShader);
+            Log.e(TAG, "Compute shader 编译失败: " + GLES32.glGetShaderInfoLog(computeShader));
+            GLES32.glDeleteShader(computeShader);
             return 0;
         }
 
         // 创建程序并链接 compute shader
-        int program = GLES31.glCreateProgram();
-        GLES31.glAttachShader(program, computeShader);
-        GLES31.glLinkProgram(program);
+        int program = GLES32.glCreateProgram();
+        GLES32.glAttachShader(program, computeShader);
+        GLES32.glLinkProgram(program);
 
         // 检查链接状态
         int[] linkStatus = new int[1];
-        GLES31.glGetProgramiv(program, GLES31.GL_LINK_STATUS, linkStatus, 0);
+        GLES32.glGetProgramiv(program, GLES32.GL_LINK_STATUS, linkStatus, 0);
         if (linkStatus[0] == 0) {
-            Log.e(TAG, "Compute program 链接失败: " + GLES31.glGetProgramInfoLog(program));
-            GLES31.glDeleteProgram(program);
+            Log.e(TAG, "Compute program 链接失败: " + GLES32.glGetProgramInfoLog(program));
+            GLES32.glDeleteProgram(program);
             return 0;
         }
 
         // 删除 shader 对象（已经链接到程序中）
-        GLES31.glDeleteShader(computeShader);
+        GLES32.glDeleteShader(computeShader);
 
         Log.d(TAG, "Compute shader 编译成功");
         return program;
@@ -178,24 +178,24 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
      */
     private int createTexture(int width, int height) {
         int[] textures = new int[1];
-        GLES31.glGenTextures(1, textures, 0);
+        GLES32.glGenTextures(1, textures, 0);
         int textureId = textures[0];
 
         // 绑定纹理
-        GLES31.glBindTexture(GLES31.GL_TEXTURE_2D, textureId);
+        GLES32.glBindTexture(GLES32.GL_TEXTURE_2D, textureId);
 
         // 设置纹理参数
-        GLES31.glTexParameteri(GLES31.GL_TEXTURE_2D, GLES31.GL_TEXTURE_WRAP_S, GLES31.GL_CLAMP_TO_EDGE);
-        GLES31.glTexParameteri(GLES31.GL_TEXTURE_2D, GLES31.GL_TEXTURE_WRAP_T, GLES31.GL_CLAMP_TO_EDGE);
-        GLES31.glTexParameteri(GLES31.GL_TEXTURE_2D, GLES31.GL_TEXTURE_MAG_FILTER, GLES31.GL_LINEAR);
-        GLES31.glTexParameteri(GLES31.GL_TEXTURE_2D, GLES31.GL_TEXTURE_MIN_FILTER, GLES31.GL_LINEAR);
+        GLES32.glTexParameteri(GLES32.GL_TEXTURE_2D, GLES32.GL_TEXTURE_WRAP_S, GLES32.GL_CLAMP_TO_EDGE);
+        GLES32.glTexParameteri(GLES32.GL_TEXTURE_2D, GLES32.GL_TEXTURE_WRAP_T, GLES32.GL_CLAMP_TO_EDGE);
+        GLES32.glTexParameteri(GLES32.GL_TEXTURE_2D, GLES32.GL_TEXTURE_MAG_FILTER, GLES32.GL_LINEAR);
+        GLES32.glTexParameteri(GLES32.GL_TEXTURE_2D, GLES32.GL_TEXTURE_MIN_FILTER, GLES32.GL_LINEAR);
 
         // 分配纹理存储空间
         // GL_RGBA8 表示每个像素 4 个通道，每个通道 8 位
-        GLES31.glTexStorage2D(GLES31.GL_TEXTURE_2D, 1, GLES31.GL_RGBA8, width, height);
+        GLES32.glTexStorage2D(GLES32.GL_TEXTURE_2D, 1, GLES32.GL_RGBA8, width, height);
 
         // 解绑纹理
-        GLES31.glBindTexture(GLES31.GL_TEXTURE_2D, 0);
+        GLES32.glBindTexture(GLES32.GL_TEXTURE_2D, 0);
 
         Log.d(TAG, "纹理创建成功: " + width + "x" + height);
         return textureId;
@@ -212,10 +212,10 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         }
 
         // 使用 compute shader 程序
-        GLES31.glUseProgram(computeProgram);
+        GLES32.glUseProgram(computeProgram);
 
         // 设置时间 uniform
-        GLES31.glUniform1f(uTimeLocation, time);
+        GLES32.glUniform1f(uTimeLocation, time);
 
         // 将纹理绑定为图像单元（image unit）
         // 第一个参数：图像单元索引（对应 shader 中的 binding = 0）
@@ -225,8 +225,8 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         // 第五个参数：层索引
         // 第六个参数：访问模式（GL_WRITE_ONLY 表示只写）
         // 第七个参数：纹理格式
-        GLES31.glBindImageTexture(0, textureId, 0, false, 0,
-                GLES31.GL_WRITE_ONLY, GLES31.GL_RGBA8);
+        GLES32.glBindImageTexture(0, textureId, 0, false, 0,
+                GLES32.GL_WRITE_ONLY, GLES32.GL_RGBA8);
 
         // 调度 compute shader
         // 参数是工作组的数量（不是线程数量）
@@ -234,11 +234,11 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         // 所以需要 512/16 = 32 个工作组在每个维度上
         int numGroupsX = (int) Math.ceil((float) TEXTURE_WIDTH / 16);
         int numGroupsY = (int) Math.ceil((float) TEXTURE_HEIGHT / 16);
-        GLES31.glDispatchCompute(numGroupsX, numGroupsY, 1);
+        GLES32.glDispatchCompute(numGroupsX, numGroupsY, 1);
 
         // 内存屏障：确保 compute shader 写入完成后，纹理可以被读取
         // GL_SHADER_IMAGE_ACCESS_BARRIER_BIT 表示等待图像访问完成
-        GLES31.glMemoryBarrier(GLES31.GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
+        GLES32.glMemoryBarrier(GLES32.GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
     }
 
     /**
@@ -247,7 +247,7 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
      */
     private void renderTexture() {
         // 清空屏幕
-        GLES31.glClear(GLES31.GL_COLOR_BUFFER_BIT);
+        GLES32.glClear(GLES32.GL_COLOR_BUFFER_BIT);
 
         // 检查 render program 是否有效
         if (renderProgram == 0) {
@@ -255,31 +255,31 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         }
 
         // 使用渲染程序
-        GLES31.glUseProgram(renderProgram);
+        GLES32.glUseProgram(renderProgram);
 
         // 绑定纹理到纹理单元 0
-        GLES31.glActiveTexture(GLES31.GL_TEXTURE0);
-        GLES31.glBindTexture(GLES31.GL_TEXTURE_2D, textureId);
-        GLES31.glUniform1i(uTextureLocation, 0);
+        GLES32.glActiveTexture(GLES32.GL_TEXTURE0);
+        GLES32.glBindTexture(GLES32.GL_TEXTURE_2D, textureId);
+        GLES32.glUniform1i(uTextureLocation, 0);
 
         // 启用顶点属性
-        GLES31.glEnableVertexAttribArray(0); // 位置
-        GLES31.glEnableVertexAttribArray(1); // 纹理坐标
+        GLES32.glEnableVertexAttribArray(0); // 位置
+        GLES32.glEnableVertexAttribArray(1); // 纹理坐标
 
         // 设置顶点数据
         // 位置：每个顶点 2 个 float，步长 4 个 float（2 位置 + 2 纹理坐标）
         quadVertexBuffer.position(0);
-        GLES31.glVertexAttribPointer(0, 2, GLES31.GL_FLOAT, false, 4 * 4, quadVertexBuffer);
+        GLES32.glVertexAttribPointer(0, 2, GLES32.GL_FLOAT, false, 4 * 4, quadVertexBuffer);
 
         // 纹理坐标：每个顶点 2 个 float，偏移 2 个 float，步长 4 个 float
         quadVertexBuffer.position(2);
-        GLES31.glVertexAttribPointer(1, 2, GLES31.GL_FLOAT, false, 4 * 4, quadVertexBuffer);
+        GLES32.glVertexAttribPointer(1, 2, GLES32.GL_FLOAT, false, 4 * 4, quadVertexBuffer);
 
         // 绘制四边形（6 个顶点 = 2 个三角形）
-        GLES31.glDrawArrays(GLES31.GL_TRIANGLES, 0, 6);
+        GLES32.glDrawArrays(GLES32.GL_TRIANGLES, 0, 6);
 
         // 禁用顶点属性
-        GLES31.glDisableVertexAttribArray(0);
-        GLES31.glDisableVertexAttribArray(1);
+        GLES32.glDisableVertexAttribArray(0);
+        GLES32.glDisableVertexAttribArray(1);
     }
 }

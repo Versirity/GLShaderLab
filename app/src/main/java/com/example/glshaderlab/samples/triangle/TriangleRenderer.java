@@ -1,7 +1,7 @@
 package com.example.glshaderlab.samples.triangle;
 
 import android.content.Context;
-import android.opengl.GLES30;
+import android.opengl.GLES32;
 import android.opengl.GLSurfaceView;
 
 import com.example.glshaderlab.utils.ShaderHelper;
@@ -96,7 +96,7 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
     @Override
     public void onSurfaceCreated(GL10 gl, EGLConfig config) {
         // 设置清屏颜色为白色 (R, G, B, A)
-        GLES30.glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+        GLES32.glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
         // 从 assets 目录加载并编译着色器程序
         // 着色器文件位于 app/src/main/assets/shaders/ 目录下
@@ -119,7 +119,7 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
     @Override
     public void onSurfaceChanged(GL10 gl, int width, int height) {
         // 设置 OpenGL 视口的大小，与屏幕大小一致
-        GLES30.glViewport(0, 0, width, height);
+        GLES32.glViewport(0, 0, width, height);
     }
 
     /**
@@ -130,27 +130,27 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
     public void onDrawFrame(GL10 gl) {
         // 1. 清空屏幕
         // 使用之前设置的清屏颜色清空颜色缓冲区
-        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT);
+        GLES32.glClear(GLES32.GL_COLOR_BUFFER_BIT);
 
         // 2. 使用着色器程序
-        GLES30.glUseProgram(program);
+        GLES32.glUseProgram(program);
 
         // 3. 启用顶点位置属性数组
         // 使用着色器中 layout(location = 0) 指定的位置
-        GLES30.glEnableVertexAttribArray(POSITION_ATTRIBUTE_LOCATION);
+        GLES32.glEnableVertexAttribArray(POSITION_ATTRIBUTE_LOCATION);
 
         // 4. 将顶点位置数据传递给着色器
         // 参数说明：
         // - POSITION_ATTRIBUTE_LOCATION: 属性位置（对应着色器中的 layout(location = 0)）
         // - COORDS_PER_VERTEX: 每个顶点的坐标数量（3 = X,Y,Z）
-        // - GLES30.GL_FLOAT: 数据类型
+        // - GLES32.GL_FLOAT: 数据类型
         // - false: 不需要归一化
         // - 0: 步长为0表示数据紧密排列
         // - vertexBuffer: 数据缓冲区
-        GLES30.glVertexAttribPointer(
+        GLES32.glVertexAttribPointer(
                 POSITION_ATTRIBUTE_LOCATION,
                 COORDS_PER_VERTEX,
-                GLES30.GL_FLOAT,
+                GLES32.GL_FLOAT,
                 false,
                 0,
                 vertexBuffer
@@ -158,13 +158,13 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
 
         // 5. 启用顶点颜色属性数组
         // 使用着色器中 layout(location = 1) 指定的位置
-        GLES30.glEnableVertexAttribArray(COLOR_ATTRIBUTE_LOCATION);
+        GLES32.glEnableVertexAttribArray(COLOR_ATTRIBUTE_LOCATION);
 
         // 6. 将顶点颜色数据传递给着色器
-        GLES30.glVertexAttribPointer(
+        GLES32.glVertexAttribPointer(
                 COLOR_ATTRIBUTE_LOCATION,
                 COLORS_PER_VERTEX,
-                GLES30.GL_FLOAT,
+                GLES32.GL_FLOAT,
                 false,
                 0,
                 colorBuffer
@@ -172,14 +172,14 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
 
         // 7. 绘制三角形
         // 参数说明：
-        // - GLES30.GL_TRIANGLES: 绘制三角形
+        // - GLES32.GL_TRIANGLES: 绘制三角形
         // - 0: 从第一个顶点开始
         // - vertexCount: 顶点数量（3个）
-        GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, vertexCount);
+        GLES32.glDrawArrays(GLES32.GL_TRIANGLES, 0, vertexCount);
 
         // 8. 禁用顶点属性数组
         // 完成绘制后禁用属性数组是良好的实践
-        GLES30.glDisableVertexAttribArray(POSITION_ATTRIBUTE_LOCATION);
-        GLES30.glDisableVertexAttribArray(COLOR_ATTRIBUTE_LOCATION);
+        GLES32.glDisableVertexAttribArray(POSITION_ATTRIBUTE_LOCATION);
+        GLES32.glDisableVertexAttribArray(COLOR_ATTRIBUTE_LOCATION);
     }
 }

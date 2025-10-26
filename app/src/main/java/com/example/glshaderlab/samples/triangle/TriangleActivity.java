@@ -48,6 +48,14 @@ public class TriangleActivity extends AppCompatActivity {
         // 5. 设置渲染模式
         // RENDERMODE_CONTINUOUSLY: 持续渲染（默认）
         // RENDERMODE_WHEN_DIRTY: 只在需要时渲染（需要手动调用 requestRender()）
+        /**
+         *   WHEN_DIRTY 模式下：
+         *   - ✅ 初始化时会自动渲染一次（onCreate 时）
+         *   - ✅ 窗口变化时会自动渲染
+         *   - ✅ requestRender() 会触发渲染
+         *   - ✅ queueEvent() 执行后会触发渲染
+         *   - ❌ 不会持续每帧渲染
+         */
         glSurfaceView.setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
 
         rendererSet = true;
