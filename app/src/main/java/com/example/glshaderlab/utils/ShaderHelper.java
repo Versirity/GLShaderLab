@@ -75,7 +75,7 @@ public class ShaderHelper {
         GLES32.glAttachShader(program, fragmentShader);
 
         // 4. 链接程序
-        GLES32.glLinkProgram(program);
+        GLES32.glLinkProgram(program);// 将两个着色器链接成可执行程序
 
         // 5. 检查链接状态
         final int[] linkStatus = new int[1];
