@@ -10,6 +10,7 @@ import com.example.glshaderlab.adapters.SampleAdapter;
 import com.example.glshaderlab.models.SampleItem;
 import com.example.glshaderlab.samples.computeshader.ComputeShaderActivity;
 import com.example.glshaderlab.samples.cube.CubeActivity;
+import com.example.glshaderlab.samples.texture.TextureActivity;
 import com.example.glshaderlab.samples.triangle.TriangleActivity;
 
 import java.util.ArrayList;
@@ -65,6 +66,13 @@ public class MainActivity extends AppCompatActivity {
                 "3D 旋转立方体",
                 "学习 MVP (Model-View-Projection) 矩阵，理解 3D 渲染的核心概念",
                 CubeActivity.class
+        ));
+
+        // 添加纹理映射示例
+        samples.add(new SampleItem(
+                "纹理映射",
+                "学习如何加载和使用纹理，理解纹理坐标、过滤和采样的概念",
+                TextureActivity.class
         ));
 
         // 添加 Compute Shader 示例

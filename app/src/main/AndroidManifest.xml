@@ -37,6 +37,13 @@
             android:label="3D 旋转立方体"
             android:screenOrientation="landscape" />
 
+        <!-- 纹理映射示例活动 -->
+        <activity
+            android:name=".samples.texture.TextureActivity"
+            android:exported="false"
+            android:label="纹理映射"
+            android:screenOrientation="landscape" />
+
         <!-- Compute Shader 示例活动 -->
         <activity
             android:name=".samples.computeshader.ComputeShaderActivity"
