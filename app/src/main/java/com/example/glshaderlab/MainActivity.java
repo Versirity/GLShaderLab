@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.glshaderlab.adapters.SampleAdapter;
 import com.example.glshaderlab.models.SampleItem;
 import com.example.glshaderlab.samples.computeshader.ComputeShaderActivity;
+import com.example.glshaderlab.samples.cube.CubeActivity;
 import com.example.glshaderlab.samples.triangle.TriangleActivity;
 
 import java.util.ArrayList;
@@ -57,6 +58,13 @@ public class MainActivity extends AppCompatActivity {
                 "彩色三角形",
                 "学习 OpenGL ES 的基础：绘制一个带有渐变色的三角形",
                 TriangleActivity.class
+        ));
+
+        // 添加 3D 立方体示例
+        samples.add(new SampleItem(
+                "3D 旋转立方体",
+                "学习 MVP (Model-View-Projection) 矩阵，理解 3D 渲染的核心概念",
+                CubeActivity.class
         ));
 
         // 添加 Compute Shader 示例

@@ -30,6 +30,13 @@
             android:label="彩色三角形"
             android:screenOrientation="landscape" />
 
+        <!-- 3D 立方体示例活动 -->
+        <activity
+            android:name=".samples.cube.CubeActivity"
+            android:exported="false"
+            android:label="3D 旋转立方体"
+            android:screenOrientation="landscape" />
+
         <!-- Compute Shader 示例活动 -->
         <activity
             android:name=".samples.computeshader.ComputeShaderActivity"
