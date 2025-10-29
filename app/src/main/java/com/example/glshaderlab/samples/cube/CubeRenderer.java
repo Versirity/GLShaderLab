@@ -203,6 +203,9 @@ public class CubeRenderer implements GLSurfaceView.Renderer {
                 100.0f                // 远裁剪面
         );
     }
+    private float traslateY=0;
+    private float traslateX=0;
+    private float time=0;
 
     @Override
     public void onDrawFrame(GL10 gl) {
@@ -223,10 +226,21 @@ public class CubeRenderer implements GLSurfaceView.Renderer {
 
         // 3.2 绕 Y 轴旋转（水平旋转）
         // rotateM 参数：矩阵、偏移、角度、旋转轴 (x, y, z)
-        Matrix.rotateM(modelMatrix, 0, angleY, 0f, 1f, 0f);
+        //
+        //// 3.3 绕 X 轴旋转（垂直旋转）
 
-        // 3.3 绕 X 轴旋转（垂直旋转）
+        time += 0.02f;  // 控制运动速度
+        float translateX = (float) (Math.sin(time) * 3.0);
+        float translateY = (float) (Math.cos(time) * 1.0);  // Y 轴也可以动起来
+        //if(traslateY<3){
+        //    traslateY-=0.4f;
+        //}else {
+        //    traslateY+=0.4f;
+        //}
+        Matrix.translateM(modelMatrix,0,translateX,translateY,0f);
+        //Matrix.translateM(modelMatrix,0,0f,traslateY,0f);
         Matrix.rotateM(modelMatrix, 0, angleX, 1f, 0f, 0f);
+        Matrix.rotateM(modelMatrix, 0, angleY, 0f, 1f, 0f);
 
         // 4. ========== 计算最终的 MVP 矩阵 ==========
         // MVP = Projection * View * Model
