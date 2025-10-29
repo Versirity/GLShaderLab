@@ -99,12 +99,12 @@ public class TriangleRenderer implements GLSurfaceView.Renderer {
         GLES32.glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
         // 从 assets 目录加载并编译着色器程序
-        // 着色器文件位于 app/src/main/assets/shaders/ 目录下
+        // 着色器文件位于 app/src/main/assets/shaders/triangle/ 目录下
         // 使用 GLSL 3.20 ES 版本的着色器
         program = ShaderHelper.buildProgramFromAssets(
                 context,
-                "shaders/triangle_vertex.glsl",      // 顶点着色器文件（GLSL 3.20 ES）
-                "shaders/triangle_fragment.glsl"     // 片段着色器文件（GLSL 3.20 ES）
+                "shaders/triangle/vertex.glsl",      // 顶点着色器文件（GLSL 3.20 ES）
+                "shaders/triangle/fragment.glsl"     // 片段着色器文件（GLSL 3.20 ES）
         );
 
         // 在 OpenGL ES 3.0+ 中，由于我们在着色器中使用了 layout(location = X)

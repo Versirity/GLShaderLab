@@ -160,8 +160,8 @@ public class CubeRenderer implements GLSurfaceView.Renderer {
         // 加载并编译着色器程序
         program = ShaderHelper.buildProgramFromAssets(
                 context,
-                "shaders/cube_vertex.glsl",
-                "shaders/cube_fragment.glsl"
+                "shaders/cube/vertex.glsl",
+                "shaders/cube/fragment.glsl"
         );
 
         // 获取 MVP 矩阵的 uniform 位置

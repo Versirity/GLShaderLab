@@ -44,6 +44,13 @@
             android:label="纹理映射"
             android:screenOrientation="landscape" />
 
+        <!-- Buffer Object 示例活动 -->
+        <activity
+            android:name=".samples.bufferobject.BufferObjectActivity"
+            android:exported="false"
+            android:label="Buffer Object"
+            android:screenOrientation="landscape" />
+
         <!-- Compute Shader 示例活动 -->
         <activity
             android:name=".samples.computeshader.ComputeShaderActivity"

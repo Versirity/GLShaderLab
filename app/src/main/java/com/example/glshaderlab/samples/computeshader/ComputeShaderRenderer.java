@@ -86,8 +86,8 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         // 2. 编译渲染着色器（顶点 + 片段）
         renderProgram = ShaderHelper.buildProgramFromAssets(
                 context,
-                "shaders/texture_vertex.glsl",
-                "shaders/texture_fragment.glsl"
+                "shaders/texture/vertex.glsl",
+                "shaders/texture/fragment.glsl"
         );
         if (renderProgram == 0) {
             Log.e(TAG, "渲染着色器编译失败，无法继续");
@@ -129,7 +129,7 @@ public class ComputeShaderRenderer implements GLSurfaceView.Renderer {
         // 读取 compute shader 源代码
         String computeShaderCode = ShaderHelper.readShaderFromAssets(
                 context,
-                "shaders/gradient_compute.glsl"
+                "shaders/computeshader/compute.glsl"
         );
 
         if (computeShaderCode == null) {

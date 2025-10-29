@@ -139,8 +139,8 @@ public class TextureRenderer implements GLSurfaceView.Renderer {
         // ========== 加载着色器程序 ==========
         program = ShaderHelper.buildProgramFromAssets(
                 context,
-                "shaders/texture_vertex.glsl",
-                "shaders/texture_fragment.glsl"
+                "shaders/texture/vertex.glsl",
+                "shaders/texture/fragment.glsl"
         );
 
         // ========== 加载纹理 ==========

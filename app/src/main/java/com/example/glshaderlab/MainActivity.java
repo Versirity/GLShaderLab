@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.glshaderlab.adapters.SampleAdapter;
 import com.example.glshaderlab.models.SampleItem;
+import com.example.glshaderlab.samples.bufferobject.BufferObjectActivity;
 import com.example.glshaderlab.samples.computeshader.ComputeShaderActivity;
 import com.example.glshaderlab.samples.cube.CubeActivity;
 import com.example.glshaderlab.samples.texture.TextureActivity;
@@ -73,6 +74,13 @@ public class MainActivity extends AppCompatActivity {
                 "纹理映射",
                 "学习如何加载和使用纹理，理解纹理坐标、过滤和采样的概念",
                 TextureActivity.class
+        ));
+
+        // 添加 Buffer Object 示例
+        samples.add(new SampleItem(
+                "Buffer Object (VAO/VBO/FBO/UBO)",
+                "学习 VAO、VBO、EBO、FBO、UBO 等现代 OpenGL 核心概念",
+                BufferObjectActivity.class
         ));
 
         // 添加 Compute Shader 示例
