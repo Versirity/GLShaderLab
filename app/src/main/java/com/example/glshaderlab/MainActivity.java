@@ -11,6 +11,7 @@ import com.example.glshaderlab.models.SampleItem;
 import com.example.glshaderlab.samples.bufferobject.BufferObjectActivity;
 import com.example.glshaderlab.samples.computeshader.ComputeShaderActivity;
 import com.example.glshaderlab.samples.cube.CubeActivity;
+import com.example.glshaderlab.samples.cube_practice.CubePracticeActivity;
 import com.example.glshaderlab.samples.texture.TextureActivity;
 import com.example.glshaderlab.samples.triangle.TriangleActivity;
 
@@ -67,6 +68,13 @@ public class MainActivity extends AppCompatActivity {
                 "3D 旋转立方体",
                 "学习 MVP (Model-View-Projection) 矩阵，理解 3D 渲染的核心概念",
                 CubeActivity.class
+        ));
+
+        // 添加 3D 立方体练习版
+        samples.add(new SampleItem(
+                "3D 立方体（练习版）",
+                "动手实践：自己实现 3D 立方体渲染，深入理解 OpenGL 核心概念",
+                CubePracticeActivity.class
         ));
 
         // 添加纹理映射示例

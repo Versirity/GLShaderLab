@@ -23,9 +23,12 @@ uniform float u_Time;
 void main() {
     // gl_GlobalInvocationID 是当前线程的全局 ID
     // gl_GlobalInvocationID.xy 就是当前要处理的像素坐标
+//    输出范围是[0, imageSize - 1] 比如（200，100）的图像，x 范围是0-199，y范围是0-99
+//    对应关系：工作组 (16, 8) 的本地线程 (0, 0) → 全局 ID (256, 128)
     ivec2 pixelCoord = ivec2(gl_GlobalInvocationID.xy);
 
-    // 获取输出图像的尺寸
+//    imageSize() 是内置函数，查询图像纹理的尺寸
+//    imageSize = ivec2(512, 512)
     ivec2 imageSize = imageSize(outputImage);
 
     // 检查是否在图像范围内（边界检查）
@@ -42,13 +45,22 @@ void main() {
 
     // 方案2: 带动画的径向渐变
     // 计算从中心的距离
+    /**
+    uv = vec2(0.5, 0.25)
+    center = vec2(0.5, 0.5)
+        dx = 0.5 - 0.5 = 0.0
+        dy = 0.25 - 0.5 = -0.25
+        dist = sqrt(dx² + dy²) = sqrt(0.0 + 0.0625) = 0.25
+    **/
     vec2 center = vec2(0.5, 0.5);
     float dist = distance(uv, center);
 
-    // 使用距离和时间创建动画效果
+    // 使用距离和时间创建动画效果 [0,1] 波浪效果
     float wave = sin(dist * 10.0 - u_Time * 2.0) * 0.5 + 0.5;
 
     // 生成彩虹色
+//    vec3 color = vec3(-0.2,-0.1,-0.5
+//    );
     vec3 color = vec3(
         sin(dist * 5.0 - u_Time) * 0.5 + 0.5,        // 红色通道
         sin(dist * 5.0 - u_Time + 2.094) * 0.5 + 0.5, // 绿色通道（相位偏移 2π/3）
